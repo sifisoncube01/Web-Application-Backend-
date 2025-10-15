@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>♔ Warehouse Accounting System ♕</title>
+  <link rel="stylesheet" href="https://unpkg.com/spectre.css/dist/spectre.min.css">
+  <style>
+    body {
+      font-family: 'Merriweather', serif;
+      background: linear-gradient(to bottom right, #f0d9b5, #b58863);
+      color: #333;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 3rem;
+      color: #654321;
+      text-shadow: 2px 2px 4px #FFD700;
+      margin-bottom: 50px;
+    }
+    .card {
+      background: #fff8dc;
+      border-radius: 15px;
+      padding: 20px;
+      border: 2px solid #654321;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .btn { font-weight: bold; border-radius: 15px; }
+    .btn-primary { background-color: #654321; }
+    .btn-success { background-color: #FFD700; color: #333; }
+    .btn-warning { background-color: #b58863; }
+    .form-section {
+      margin-top: 40px;
+      background: #f0d9b5;
+      padding: 25px;
+      border-radius: 15px;
+      border: 2px solid #654321;
+    }
+    .flash { text-align: center; font-weight: bold; margin-bottom: 10px; }
+    .flash.success { color: green; }
+    .flash.error { color: red; }
+  </style>
+</head>
+<body>
+
+  <h1>♔ Warehouse Accounting System ♕</h1>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="columns">
+    <div class="column col-6">
+      <div class="card">
+        <h4>Current Stock Level ♙</h4>
+        <p><strong>{{ stock_level }}</strong> items</p>
+      </div>
+    </div>
+    <div class="column col-6">
+      <div class="card">
+        <h4>Account Balance ♔</h4>
+        <p><strong>${{ "%.2f"|format(balance) }}</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="columns form-section">
+    <div class="column col-4">
+      <button class="btn btn-primary btn-block" onclick="showForm('purchase-form')">Purchase ♟</button>
+    </div>
+    <div class="column col-4">
+      <button class="btn btn-success btn-block" onclick="showForm('sale-form')">Sale ♖</button>
+    </div>
+    <div class="column col-4">
+      <button class="btn btn-warning btn-block" onclick="showForm('balance-form')">Balance ♕</button>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <!-- PURCHASE -->
+    <form id="purchase-form" action="/submit" method="POST" style="display:none;">
+      <input type="hidden" name="form_type" value="purchase">
+      <h4>Purchase Product ♟</h4>
+      <label>Product Name</label>
+      <input class="form-input" name="product_name" required>
+      <label>Unit Price ($)</label>
+      <input class="form-input" type="number" name="unit_price" min="0" step="0.01" required>
+      <label>Quantity</label>
+      <input class="form-input" type="number" name="quantity" min="1" required>
+      <button class="btn btn-primary btn-block" type="submit">Submit Purchase</button>
+    </form>
+
+    <!-- SALE -->
+    <form id="sale-form" action="/submit" method="POST" style="display:none;">
+      <input type="hidden" name="form_type" value="sale">
+      <h4>Sell Product ♖</h4>
+      <label>Product Name</label>
+      <input class="form-input" name="product_name" required>
+      <label>Unit Price ($)</label>
+      <input class="form-input" type="number" name="unit_price" min="0" step="0.01" required>
+      <label>Quantity</label>
+      <input class="form-input" type="number" name="quantity" min="1" required>
+      <button class="btn btn-success btn-block" type="submit">Submit Sale</button>
+    </form>
+
+    <!-- BALANCE -->
+    <form id="balance-form" action="/submit" method="POST" style="display:none;">
+      <input type="hidden" name="form_type" value="balance">
+      <h4>Change Balance ♕</h4>
+      <label>Operation</label>
+      <select class="form-select" name="operation_type" required>
+        <option value="">Select</option>
+        <option value="add">Add</option>
+        <option value="subtract">Subtract</option>
+      </select>
+      <label>Amount ($)</label>
+      <input class="form-input" type="number" name="amount" min="0" step="0.01" required>
+      <button class="btn btn-warning btn-block" type="submit">Update Balance</button>
+    </form>
+  </div>
+
+  <footer style="text-align:center;margin-top:20px;">
+    <a href="/history" class="btn btn-link">View History ♘</a>
+  </footer>
+
+  <script>
+    function showForm(id) {
+      ['purchase-form', 'sale-form', 'balance-form'].forEach(f => {
+        document.getElementById(f).style.display = 'none';
+      });
+      document.getElementById(id).style.display = 'block';
+    }
+  </script>
+</body>
+</html>

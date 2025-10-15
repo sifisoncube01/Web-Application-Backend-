@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>♘ History - Chess Accounting</title>
+  <link rel="stylesheet" href="https://unpkg.com/spectre.css/dist/spectre.min.css">
+  <style>
+    body {
+      font-family: 'Merriweather', serif;
+      background: linear-gradient(to bottom right, #b58863, #f0d9b5);
+      color: #333;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #654321;
+      text-shadow: 1px 1px 3px #FFD700;
+      margin-bottom: 30px;
+    }
+    .card {
+      background: #fff8dc;
+      border: 2px solid #654321;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+    .btn { border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <h1>♘ Transaction History ♞</h1>
+
+  {% if history %}
+    {% for entry in history %}
+      <div class="card">{{ loop.index }}. {{ entry }}</div>
+    {% endfor %}
+  {% else %}
+    <p>No history available yet.</p>
+  {% endif %}
+
+  <div style="text-align:center;margin-top:30px;">
+    <a href="/" class="btn btn-primary">← Back to Dashboard</a>
+  </div>
+</body>
+</html>
